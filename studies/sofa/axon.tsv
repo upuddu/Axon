@@ -1,0 +1,19 @@
+Sofa	SofaMotion SofaUpper	Gerver’s sofa attains the largest possible area	https://arxiv.org/abs/2411.19826v1
+SofaMotion	SofaCorridor SofaConnected	Move Gerver’s sofa through the hallway	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/GerverPath.lean#L436
+SofaCorridor		Invert the moving hallway to test every position	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/SofaSubmission/Defs.lean#L147
+SofaConnected		Gerver’s sofa is connected	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/GerverConn.lean#L910
+SofaUpper	SofaBenchmark SofaTurn SofaCap SofaPeak	Bound all competitors by Gerver’s area	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/Main.lean#L307
+SofaBenchmark	SofaRadius SofaFamily SofaIntegral	Exhibit a competitor of area at least 2.2	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/HammersleyArea.lean#L201
+SofaRadius		Show radius 2/π clears the area cutoff	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/HammersleyArea.lean#L228
+SofaFamily		Move Hammersley’s family of notched sofas	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/HammersleySofa.lean#L244
+SofaIntegral		Bound the area by integrating vertical slices	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/HammersleyArea.lean#L186
+SofaTurn	SofaAngles SofaHull SofaCap SofaRight	Reduce large competitors to a monotone quarter turn	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/Main.lean#L271
+SofaAngles		Restrict rotation angles for large competitors	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/RotationBound.lean#L123
+SofaHull		Enlarge a sofa to its monotone hull	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/MonoSofa.lean#L442
+SofaCap		Express area as convex cap minus niche	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/CapThm.lean#L658
+SofaRight	SofaBalanced SofaExtend	Replace a shorter rotation by a full quarter turn	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/Thm152.lean#L59
+SofaPeak	SofaBalanced SofaQuadratic SofaGerver SofaBenchmark SofaTurn SofaCap	Bound every quarter-turn cap by Gerver’s area	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/Main.lean#L258
+SofaBalanced		Find a balanced maximizer for each angle	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/BalancedMax.lean#L435
+SofaExtend		Dominate a large balanced cap by a full turn	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/Thm152.lean#L59
+SofaQuadratic		Majorize the cap area by the quadratic functional	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/NicheCore.lean#L861
+SofaGerver		Compare the quadratic functional to Gerver’s area	https://github.com/RuifengCao/sofa-formal/blob/6abd1d31986fce7dfa7966a142b5ced5a3f5153f/Sofa/Main.lean#L160

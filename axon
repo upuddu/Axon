@@ -4,13 +4,19 @@ set -euo pipefail
 cd "$(dirname "$0")"
 exec 9>.axon.lock
 flock 9
-bin=target/prove/bin/axon
+bin="$PWD/target/prove/bin/axon"
 for file in Rattle.json src/*.rt proofs/*.antt policy/src/*.rt policy/proofs/*.antt; do
     if [[ ! -x "$bin" || $file -nt $bin ]]; then
         cargo-rattle prove >&2
         break
     fi
 done
+
+# Independent Lake projects can share this CLI and checker.
+if [[ ${1:-} == --project ]]; then
+    cd "${2:?supply a project directory}"
+    shift 2
+fi
 
 # Before there's a graph, use the Lean file names as candidate module names.
 discover_modules() {

@@ -1,0 +1,15 @@
+name = "axon"
+version = "0.1.0"
+defaultTargets = ["Nodes"]
+
+[[require]]
+name = "sofa-formal"
+git = "https://github.com/RuifengCao/sofa-formal.git"
+rev = "6abd1d31986fce7dfa7966a142b5ced5a3f5153f"
+
+[[lean_lib]]
+name = "Nodes"
+globs = ["Nodes.+"]
+
+[[lean_lib]]
+name = "Axon"
