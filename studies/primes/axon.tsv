@@ -1,0 +1,31 @@
+Dirichlet		Find arbitrarily large primes in a reduced residue class	https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/PrimesInAP.lean#L460-L465
+EgyptClasses	EgyptExact EgyptLift FamilySplit EgyptMobile	Extend a solved odd prime to a coprime progression of modulus below twice its square	-
+EgyptDivisor		Prove the offset formula produces an integral last denominator	-
+EgyptExact	EgyptSmallest EgyptReduced EgyptExtract FamilySplit	Characterize solutions at odd primes by pairs of coprime divisors	-
+EgyptExtract		Extract a coprime divisor pair from a reduced two-term expansion	-
+EgyptLift		Transport a divisor pair to the whole progression modulo 4ab above its shift	-
+EgyptMobile	FamilySplit	Vary the prime factor in a divisor pair to reach a reduced class	-
+EgyptOffset	EgyptDivisor	Construct a solution after reserving one fraction with denominator kn	https://arxiv.org/abs/1107.1010
+EgyptReduced		Prove the residual fraction is reduced at an odd prime	-
+EgyptSmallest		Bound the smallest distinct denominator by 2x < n for prime inputs	-
+EgyptSplit		Build ordered denominators by splitting a scaled remainder	-
+FamilySplit	EgyptSplit	Split using two divisors with opposite residues	-
+LateAvoid		Rule out all three divisor tests at residue one	-
+LateBand	LateClass LateAvoid LateNoOffset LateNoPair ModStepRefine ModStepInduction PairStep	Find a coprime progression of solutions evading three bounded searches	-
+LateClass	LateWheel	Force a larger divisor of n+1 while staying at residue one on every earlier modulus	-
+LateNoOffset	EgyptDivisor	Exclude every valid offset when its modulus divides n−1	-
+LateNoPair		Exclude a fixed divisor pair at residue one modulo its period	-
+LateWheel		Show the factorial modulus retains every earlier congruence	-
+ModStepCross		Intersect any two classes of consecutive moduli beyond any bound	-
+ModStepDivisor	ModStepOffset	Use any divisor of n+4 congruent to 3 modulo 4	-
+ModStepFactors		Bound the smaller factor of 4n+1 using the gap between factors	-
+ModStepInduction	ModStepRefine ModStepTriple	Construct solutions for every odd n above 4 detected at any stage	-
+ModStepOffset	EgyptOffset	Use the progression 4k−1 dividing n+4c for each offset c dividing k²	-
+ModStepRefine		Prove the exact coverage invariant for successive factorial moduli	-
+ModStepTriple	ModStepDivisor ModStepFactors ModStepOffset	Solve odd n above 4 using a divisor of n+4, n+1 or 4n+1 congruent to 3 modulo 4	-
+PairBound	PairStep EgyptExact EgyptLift	Give a complete test for each odd prime p by stage 2p²−1	-
+PairStep	PairTest	Accumulate all coprime divisor pairs by increasing period	-
+PairTest		Test a divisor pair using just the residue and a cutoff for the shift	-
+PrimeLate	Dirichlet LateBand PairBound	Find arbitrarily large prime successes missed by any fixed stage of both inductions	-
+PrimeSpread	Dirichlet EgyptClasses	Extend each solved odd prime to a class containing arbitrarily large solved primes	-
+PrimeTransfer	Dirichlet ModStepCross	Characterize transfer between consecutive moduli restricted to large primes	-
