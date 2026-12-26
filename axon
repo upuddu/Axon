@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Rattle programs are single-process. Keep the process boundary with Lake here.
+set -euo pipefail
+cd "$(dirname "$0")"
+exec 9>.axon.lock
+flock 9
+bin=target/prove/bin/axon
+for file in Rattle.json src/*.rt proofs/*.antt policy/src/*.rt policy/proofs/*.antt; do
+    if [[ ! -x "$bin" || $file -nt $bin ]]; then
+        cargo-rattle prove >&2
+        break
+    fi
+done
+
+# Before there's a graph, use the Lean file names as candidate module names.
+discover_modules() {
+    local LC_ALL=C path id sep=''
+    printf 'import Axon\n'
+    for path in Nodes/*.lean; do
+        [[ -f $path ]] || continue
+        id=${path#Nodes/}
+        id=${id%.lean}
+        [[ $id =~ ^[A-Z][A-Za-z0-9]{0,99}$ ]] || continue
+        printf 'import Nodes.%s\n' "$id"
+        printf '%s\n' "$id" >> "$tmp/order"
+    done
+    printf '\nrun_meta Axon.discover ['
+    while read -r id; do
+        printf '%s"%s"' "$sep" "$id"
+        sep=', '
+    done < "$tmp/order"
+    printf ']\n'
+}
+
+case ${1:-} in
+    sync|check|closed|frontier)
+        action=$1
+        shift
+        tmp=$(mktemp -d .axon.audit.XXXXXXXX)
+        trap 'rm -rf "$tmp"' EXIT
+        if [[ $action == sync ]]; then
+            if (( $# > 1 )) || [[ -n ${1:-} && $1 != --check ]]; then
+                echo 'usage: ./axon sync [--check]' >&2
+                exit 1
+            fi
+            : > "$tmp/order"
+            discover_modules > "$tmp/Audit.lean"
+        else
+            "$bin" emit "$@" > "$tmp/Audit.lean"
+            "$bin" order "$@" > "$tmp/order"
+        fi
+        targets=(Axon)
+        while read -r id; do targets+=("+Nodes.$id"); done < "$tmp/order"
+        lake build "${targets[@]}" >&2
+        if ! lake env lean "$tmp/Audit.lean" > "$tmp/result"; then
+            cat "$tmp/result" >&2
+            exit 1
+        fi
+        if [[ $action == sync ]]; then
+            "$bin" _sync "$tmp/result" "$@"
+        else
+            "$bin" _report "$action" "$tmp/result" "$@"
+        fi
+        ;;
+    _*) echo "Unknown command" >&2; exit 1 ;;
+    *) exec "$bin" "$@" ;;
+esac

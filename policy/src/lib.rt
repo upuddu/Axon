@@ -1,0 +1,58 @@
+#![dialect(Rattle)]
+
+// Three DFS colors. Entering an active vertex finds a back edge.
+#[total]
+pub fn visit(color: u8) -> u8
+    ensures {
+        (color ≡ 0 → result ≡ 1) ×
+        (color ≡ 1 → result ≡ 2) ×
+        (2 ≤ color → result ≡ 0)
+    }
+{
+    if color == 0 {
+        1
+    } else if color == 1 {
+        2
+    } else {
+        0
+    }
+}
+
+// A proof discharges a goal only after every premise has been discharged.
+#[total]
+pub fn state(has_proof: bool, all_closed: bool) -> u8
+    ensures {
+        (has_proof ≡ false → result ≡ 0) ×
+        (has_proof ≡ true → all_closed ≡ false → result ≡ 1) ×
+        (has_proof ≡ true → all_closed ≡ true → result ≡ 2)
+    }
+{
+    if !has_proof {
+        0
+    } else if all_closed {
+        2
+    } else {
+        1
+    }
+}
+
+#[total]
+pub fn ready(status: u8, all_closed: bool) -> bool
+    ensures {
+        (result ≡ true → (status ≡ 0) × (all_closed ≡ true)) ×
+        (status ≡ 0 → all_closed ≡ true → result ≡ true)
+    }
+{
+    status == 0 && all_closed
+}
+
+// One step of the dependency fold. No later proof can erase an earlier gap.
+#[total]
+pub fn include_dep(prior: bool, dep: u8) -> bool
+    ensures {
+        (result ≡ true → (prior ≡ true) × (dep ≡ 2)) ×
+        (prior ≡ true → dep ≡ 2 → result ≡ true)
+    }
+{
+    prior && dep == 2
+}

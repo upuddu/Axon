@@ -1,0 +1,10 @@
+name = "axon"
+version = "0.1.0"
+defaultTargets = ["Axon", "Nodes"]
+
+[[lean_lib]]
+name = "Axon"
+
+[[lean_lib]]
+name = "Nodes"
+globs = ["Nodes.+"]

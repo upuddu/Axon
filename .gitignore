@@ -1,0 +1,7 @@
+.lake/
+target/
+*.olean*
+*.ilean
+*.ir
+*.trace
+.axon.*

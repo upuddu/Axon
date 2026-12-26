@@ -1,0 +1,26 @@
+name: Check Axon
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and Rattle
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          ./tools/install-rattle "$RUNNER_TEMP/rt"
+          echo "$RUNNER_TEMP/rt" >> "$GITHUB_PATH"
+      - name: Prove and test
+        run: |
+          cargo-rattle prove --no-cache
+          cargo-rattle status
+          lake build
+          ./tests/checker.sh
+          ./tests/cli.sh
+          ./axon sync --check
+          ./axon check

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Install the pinned Linux kit into a new directory without changing the shell.
+set -euo pipefail
+dest=${1:-"$HOME/.local/axon-rattle"}
+if [[ $(uname -sm) != "Linux x86_64" ]] || ! grep -qw avx2 /proc/cpuinfo; then
+    echo "The Rattle proof kit requires Linux x86-64 with AVX2." >&2
+    exit 1
+fi
+if [[ -e "$dest" ]]; then echo "Already exists: $dest" >&2; exit 1; fi
+mkdir -p "$(dirname "$dest")"
+tmp=$(mktemp -d "$(dirname "$dest")/.rattle.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+curl -fLSs --retry 3 https://github.com/rattle-foundation/rattle/releases/download/v0.1.0-preview.3/rattle-x86_64-linux.tar.xz -o "$tmp/kit.tar.xz"
+echo "4da9a5f0d677e3e6c56fc35fc55dec74e419c25be3ac5f7b04e38fb0ba0eff5c  $tmp/kit.tar.xz" | sha256sum -c
+tar -xJf "$tmp/kit.tar.xz" -C "$tmp"
+mv -T "$tmp/rattle-x86_64-linux" "$dest"
+"$dest/cargo-rattle" --version

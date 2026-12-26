@@ -1,0 +1,8 @@
+{
+  "name": "axon",
+  "version": "0.1.0",
+  "crates": {
+    "policy": { "path": "policy", "deps": ["std"] },
+    "axon": { "path": ".", "deps": ["std", "policy"] }
+  }
+}
