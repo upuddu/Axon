@@ -1,1 +1,0 @@
-../../../Nodes/EgyptPairModel.lean

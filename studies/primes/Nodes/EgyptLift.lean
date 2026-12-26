@@ -1,1 +1,0 @@
-../../../Nodes/EgyptLift.lean

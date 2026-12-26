@@ -24,4 +24,3 @@ jobs:
           ./tests/cli.sh
           ./axon sync --check
           ./axon check
-          ./tests/studies.sh

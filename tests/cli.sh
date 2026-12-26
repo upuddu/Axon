@@ -97,4 +97,14 @@ reject 'cycle' sync
 cmp before axon.tsv
 printf 'Malformed\n' >> axon.tsv
 reject 'tab-separated' validate
+
+# The shared executable reads and writes only the selected proof project.
+mkdir -p secondary/Nodes
+touch secondary/axon.tsv
+cp axon.tsv original
+./axon --project secondary add Separate 'Separate root' True
+./axon --project "$PWD/secondary" roots | diff -u <(echo 'Separate  Separate root') -
+test -f secondary/Nodes/Separate.lean
+test ! -f Nodes/Separate.lean
+cmp original axon.tsv
 echo 'CLI integration passed'

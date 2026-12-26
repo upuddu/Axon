@@ -1,1 +1,0 @@
-../../../Nodes/EgyptExact.lean

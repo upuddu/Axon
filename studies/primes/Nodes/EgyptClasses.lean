@@ -1,1 +1,0 @@
-../../../Nodes/EgyptClasses.lean

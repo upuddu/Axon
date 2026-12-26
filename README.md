@@ -8,25 +8,9 @@ Axon is a Rattle CLI for working on mathematical proofs from the leaves up. Each
 - **Verify** a reduction while some of its premises are still open. Lean records the missing proofs as explicit parameters of a new theorem.
 - **Find work** with `./axon frontier`. It lists the files where a local proof is missing and all prerequisites are already proved.
 
-## Explore the proof trees
-
-Start with [Erdős–Straus](docs/egypt.md). Lean checks every input from **3 through 1,000,000** with three distinct positive denominators and proves several infinite families. The general conjecture is open. The [modulus induction](docs/modulus.md) explains why a fixed cutoff misses arbitrarily large prime solutions and gives a complete test for each individual odd prime.
-
-| Study | Entry point | What Lean checks |
-| --- | --- | --- |
-| [Erdős–Straus](docs/egypt.md) | `Egypt` | Reduces the full question to [one open claim](Nodes/EgyptFrontier.lean) about pairs of divisors |
-| [Induction on moduli](docs/modulus.md) | `PairBound`, `Late` | Exact stage bound at a given prime and gaps at every fixed stage |
-| [Prime progressions](studies/primes) | `PrimeLate`, `PrimeTransfer`, `PrimeSpread` | Uses Dirichlet's theorem in Mathlib to analyze primes in these progressions |
-| [Rectangles](docs/packing.md) and [blocked boards](docs/packing-masks.md) | `Packing`, `PackingSkyline`, `PackingGap` | Exact packing and covering on skylines, a factor-two construction with holes and a strict gap |
-| [Periodic packing](docs/torus.md) | `Torus` | Cheapest full packing for arbitrary site costs on a periodic grid |
-| [Weighted dominoes](docs/tiling.md) | `Tile` | Maximum total tiling weight over all permitted two-row hole layouts |
-| [Moving sofa](studies/sofa) | `Sofa` | Gerver's motion and optimal area using Cao's formalization of Baek's proof |
-
-The weighted packing and tiling problems were developed for this project. Publication priority is unestablished. Each study links to the relevant literature or upstream Lean source.
-
 ## Install
 
-Use Linux x86-64 with AVX2, Bash, Python 3.11+, curl, xz, and flock. Install [Elan](https://lean-lang.org/install/) for the pinned Lean toolchain. The default graph uses only the Lean toolchain. The prime and sofa studies have separate Lake projects with pinned libraries. The [Rattle kit](https://github.com/rattle-foundation/rattle/releases/tag/v0.1.0-preview.3) is a research preview. The installer checks the archive's SHA-256 and installs into a new directory.
+Use Linux x86-64 with AVX2, Bash, Python 3.11+, curl, xz, and flock. Install [Elan](https://lean-lang.org/install/) for the pinned Lean toolchain. Axon has no external Lean libraries. The [Rattle kit](https://github.com/rattle-foundation/rattle/releases/tag/v0.1.0-preview.3) is a research preview. The installer checks the archive's SHA-256 and installs into a new directory.
 
 ```sh
 ./tools/install-rattle
@@ -37,27 +21,25 @@ cargo-rattle prove --no-cache
 
 The first invocation of `./axon` builds the CLI if needed. Subsequent graph commands run the compiled binary without starting Lean. Verification commands use Lake's incremental build.
 
-## Try it
+## Use a separate proof repository
+
+The framework can check multiple independent Lake projects. Each keeps its own `Nodes/`, `axon.tsv` and Lean dependencies. Share the checker by linking `Axon.lean` and the matching toolchain into the project. Its Lake configuration should expose the `Axon` and `Nodes` libraries as in [lakefile.toml](lakefile.toml).
 
 ```sh
-./axon roots
-./axon tree Egypt
-./axon frontier Egypt
-./axon closed RangeMillion
-./axon closed PairBound
-./axon --project studies/primes tree PrimeLate
-./axon --project studies/sofa tree Sofa
+./axon --project /path/to/project sync
+./axon --project /path/to/project roots
+./axon --project /path/to/project frontier
 ```
 
-The optional `--project DIR` selects another graph, node directory and Lake project. Use the instructions for [primes](studies/primes) or [sofa](studies/sofa) to download their dependencies before checking their proofs.
+Relative project paths are resolved from the directory containing the launcher. Pass an absolute path when invoking Axon from a different working directory.
 
-## Add a claim
+## First claim
 
-Run these commands in a working copy. A new node with no edges starts its own tree.
+Run these commands in a working copy. The repository ships without any conjecture trees.
 
 ```sh
 ./axon add Reflexive 'Equality is reflexive' '∀ n : Nat, n = n'
-./axon frontier Reflexive
+./axon frontier
 ```
 
 In `Nodes/Reflexive.lean`, add this declaration before `end Nodes.Reflexive`.
@@ -131,9 +113,7 @@ cargo-rattle status
 lake build
 ./tests/checker.sh
 ./tests/cli.sh
-./tests/studies.sh
-./axon sync --check
 ./axon check
 ```
 
-The checker and CLI tests use disposable fixtures. The study tests verify the published certificate types, including both directions of the Erdős–Straus reduction. Additional open questions can coexist with completed results.
+The tests use disposable fixtures. The default CI accepts work in progress. For a finished result, add `./axon closed ID` to CI.
