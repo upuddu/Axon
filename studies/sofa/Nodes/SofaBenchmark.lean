@@ -10,7 +10,7 @@ namespace Nodes.SofaBenchmark
 /-- Exhibit a competitor above the cutoff. This lets us ignore all
 smaller competitors even before knowing the area of Gerver's sofa. -/
 def Claim : Prop :=
-  ∃ (s : Set ℝ²) m, IsMovingSofa s m ∧ ENNReal.ofReal 2.2 ≤ volume s
+  ∃ s : Set ℝ², ∃ m, IsMovingSofa s m ∧ ENNReal.ofReal 2.2 ≤ volume s
 
 theorem proof :
     Nodes.SofaRadius.Claim → Nodes.SofaFamily.Claim → Nodes.SofaIntegral.Claim → Claim := by
